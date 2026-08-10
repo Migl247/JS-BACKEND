@@ -1,12 +1,21 @@
 {
-  "name": "meu-primeiro-backend",
-  "version": "1.0.0",
-  "main": "ex1.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": ""
+    "name": "padaria-doce-sabor",
+    "version": "1.0.0",
+    "description": "Sistema de gerenciamento da padaria",
+    "main": "index.js",
+    "scripts": {
+       "start": "node index.js",
+       "dev": "node --watch index.js",
+       "info": "node sistema.js",
+       "calc": "node calculadora.js"
+    },
+    "keywords": [
+       "pdaria",
+       "nodejs",
+       "backend",
+       "sistema",
+       "gerenciamento"
+    ],
+    "author": "Miguel Oliveira",
+    "license": "MIT"
 }
