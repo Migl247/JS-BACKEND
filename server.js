@@ -1,11 +1,61 @@
-//server.js - Primeiro servidor Node.js
-const express = require('express')
-const app = express();
-const PORT = 300;
+//1. Importando o módulo nativo HTTP do Node.js
+const http = require('http');
 
-app.get('/', (req, res) => {
-    res.send('Servidor Node.js rodando na porta:' + PORT);
+//2. Definir a porta do servidor
+const PORTA = 3000;
+
+//3. Criando o servidor (Garçom)
+const server = http.createServer((req, res) => {
+     //Exibe no terminal a rota solicitada em tempo real
+     console.log(`[PEDIDO RECEBIDO] Método: ${req.method} | Rota: ${req.url}`);
+
+     //ROTA 1: Página Inicial (rtetorna HTML)
+     if (req.url === '/') {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+        res.end(`
+            <h1 style="color: #dc2626; font-family: sans-serif;">🍟 Bem-vindo à Lanchonete Digital Node.js!</h1>
+            <p style = "font-family: sans-serif;"> Servidor Nativo rodando com sucesso no VS Code! </p>
+            <ul>
+                <li><a href="/cardapio">cardapio</a>
+                (API de Cardápio em JSON)</li>
+                <li><a href="/alunos">alunos</a>
+                (API de Alunos em JSON)</li>
+            </ul>
+            `)
+     }
+//ROTA 2: API de Cradápio (retorna JSON)
+     else if (req.url === '/cardapio') {
+            res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+
+            const produtos = [
+                { id: 1, nome: 'X-Node', preco: 25.50 },
+                { id: 2, nome: 'Batata HTTP Cross', preco: 12.00 },
+                { id: 3, nome: 'Suco de Reposição 200 OK', preco: 8.00 }
+            ];
+            //Converte o objeto/array JavaScript em texto JSON antes de enviar
+            res.end(JSON.stringify(produtos, null, 2));
+        } 
+        //ROTA 3: API de Alunos (retorna JSON)
+        else if (req.url === '/alunos') {
+            res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+
+            const turma = [
+                { id: 101, nome: 'Ana Silva', status: 'Aprovada' },
+                { id: 102, nome: 'Carlos Eduardo', status: 'Estudando'  },
+            ];
+            res.end(JSON.stringify(turma, null, 2));
+        }
+        //ROTA 404: Pedido não encontrado no cardápio
+        else {
+            res.writeHead(404, { 'Content-Type': 'text/html; charset=UTF-8' });
+            res.end(` <h1 style="color: #dc2626; font-family: sans-serif;">❌ Erro 404: Esse item não existe no cardápio!</h1>`)
+        }
 });
-app.listen(PORT, () => {
-    console.log(`Servidor ativo em https://localhost:${PORT}`);
+
+//Ativar o servidor para escuta das requisições
+server.listen(PORTA, () => {
+    console.log('#-----------------------------------#');
+    console.log('# 🚀 Servidor rodando com sucesso!  #');
+    console.log(`# 💻 http://localhost:${PORTA}          #`);
+    console.log('#-----------------------------------#');
 });
